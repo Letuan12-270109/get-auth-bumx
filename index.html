@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lấy AUTHORIZATION BumX</title>
+  <style>
+    body { font-family: Arial; background: #111; color: #fff; text-align: center; padding: 40px; }
+    input, button { padding: 10px; border-radius: 8px; border: none; margin: 10px; width: 80%; max-width: 400px; }
+    input { background: #222; color: #fff; }
+    button { background: #28a745; color: white; font-weight: bold; cursor: pointer; }
+    #result { margin-top: 20px; font-weight: bold; color: #0f0; }
+  </style>
+</head>
+<body>
+  <h2>Lấy AUTHORIZATION từ Cookie</h2>
+  <p>Dán Cookie Facebook của bạn vào đây:</p>
+  <input type="text" id="cookie" placeholder="datr=xxx; sb=xxx; c_user=xxx; xs=xxx;">
+  <button onclick="getAuth()">Tách AUTHORIZATION</button>
+  <div id="result"></div>
+
+  <script>
+    function getAuth() {
+      const cookie = document.getElementById("cookie").value.trim();
+      if (!cookie) {
+        document.getElementById("result").innerText = "⚠️ Bạn chưa nhập cookie!";
+        return;
+      }
+      const encoded = btoa(cookie);
+      document.getElementById("result").innerText = "AUTHORIZATION: " + encoded;
+    }
+  </script>
+</body>
+</html>
